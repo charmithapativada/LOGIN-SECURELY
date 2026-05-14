@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Secure System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-card {
+            max-width: 600px;
+            width: 100%;
+        }
+        .user-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        .info-box {
+            background: rgba(15, 23, 42, 0.4);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+        .info-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .info-value {
+            font-weight: 600;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .status-on { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .status-off { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        
+        .actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="blob"></div>
+    
+    <div class="container dashboard-card">
+        <div class="card">
+            <h2>User Dashboard</h2>
+            <p class="subtitle">Securely logged in as <span id="display-username">User</span></p>
+
+            <div class="user-info">
+                <div class="info-box">
+                    <div class="info-label">Email</div>
+                    <div class="info-value" id="display-email">-</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">2FA Status</div>
+                    <div class="info-value">
+                        <span id="2fa-badge" class="status-badge status-off">Disabled</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="setup-2fa-section" class="hidden" style="margin-top: 30px; border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">
+                    Enhance your security by enabling Two-Factor Authentication.
+                </p>
+                <button id="start-2fa-btn" style="background: #3b82f6;">Enable 2FA</button>
+            </div>
+
+            <div class="actions">
+                <button id="logout-btn" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3);">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2FA SETUP MODAL -->
+    <div id="setup-modal" class="modal-overlay">
+        <div class="modal">
+            <h3>Setup 2FA</h3>
+            <p style="margin: 10px 0; color: #94a3b8; font-size: 0.85rem;">
+                Scan this QR code with Google Authenticator or Authy.
+            </p>
+            <div class="qr-container">
+                <img id="qr-image" src="" alt="QR Code">
+            </div>
+            <p style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 15px;">
+                Enter the code below to confirm setup:
+            </p>
+            <input type="text" id="setup-token" maxlength="6" style="text-align: center; font-size: 1.2rem;" placeholder="000000">
+            <button id="confirm-2fa-btn" style="margin-top: 15px;">Confirm Setup</button>
+            <button id="close-setup" style="background: transparent; border: none; color: #94a3b8; margin-top: 5px;">Cancel</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Dashboard specific check
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await getMe();
+            if (!user) {
+                window.location.href = '/';
+                return;
+            }
+
+            document.getElementById('display-username').textContent = user.username;
+            document.getElementById('display-email').textContent = user.email;
+            
+            const badge = document.getElementById('2fa-badge');
+            if (user.two_factor_enabled) {
+                badge.textContent = 'Enabled';
+                badge.className = 'status-badge status-on';
+                document.getElementById('setup-2fa-section').classList.add('hidden');
+            } else {
+                badge.textContent = 'Disabled';
+                badge.className = 'status-badge status-off';
+                document.getElementById('setup-2fa-section').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

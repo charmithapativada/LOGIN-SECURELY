@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+</head>
+
+<body>
+
+    <h1>Secure Dashboard</h1>
+
+    <button onclick="logout()">Logout</button>
+
+    <script>
+
+        function logout() {
+
+            localStorage.removeItem("token");
+
+            alert("Logged Out");
+
+            window.location.href = "login.html";
+        }
+
+    </script>
+
+</body>
+
+</html>

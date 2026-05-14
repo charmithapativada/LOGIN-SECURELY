@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="blob"></div>
+
+    <div class="container">
+        <!-- LOGIN SECTION -->
+        <div id="login-section" class="card">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Please enter your details to sign in.</p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" placeholder="name@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit">Sign In</button>
+            </form>
+
+            <p class="toggle-link">
+                Don't have an account? <a href="#" id="to-register">Create Account</a>
+            </p>
+        </div>
+
+        <!-- REGISTER SECTION -->
+        <div id="register-section" class="card hidden">
+            <h2>Create Account</h2>
+            <p class="subtitle">Start your journey with us today.</p>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="reg-username" placeholder="johndoe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="reg-email" placeholder="name@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit">Register</button>
+            </form>
+
+            <p class="toggle-link">
+                Already have an account? <a href="#" id="to-login">Sign In</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- 2FA VERIFICATION MODAL -->
+    <div id="2fa-modal" class="modal-overlay">
+        <div class="modal">
+            <h3>Two-Factor Authentication</h3>
+            <p style="margin: 15px 0; color: #94a3b8; font-size: 0.9rem;">
+                Enter the 6-digit code from your authenticator app.
+            </p>
+            <input type="text" id="2fa-token" maxlength="6"
+                style="text-align: center; letter-spacing: 5px; font-size: 1.5rem;" placeholder="000000">
+            <button id="verify-2fa-btn" style="margin-top: 20px;">Verify Code</button>
+            <button id="cancel-2fa"
+                style="background: transparent; border: 1px solid #475569; margin-top: 10px;">Cancel</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
